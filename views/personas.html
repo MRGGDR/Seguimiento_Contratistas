@@ -1,0 +1,42 @@
+<div class="card">
+    <div class="card-title">Búsqueda de Personas</div>
+    <form id="personas-search-form" class="form-group">
+        <input type="text" id="search-query" class="form-control" placeholder="Buscar por nombre, identificación o correo...">
+    </form>
+</div>
+
+<div class="card">
+    <h2 class="card-title">Listado de Personas</h2>
+    <div id="personas-list-container" class="table-container">
+        <!-- El esqueleto de carga o la tabla se insertará aquí -->
+    </div>
+</div>
+
+<!-- Plantilla para la tabla de personas -->
+<template id="personas-table-template">
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Identificación</th>
+                <th>Correo</th>
+                <th>Perfil</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Las filas se insertarán aquí -->
+        </tbody>
+    </table>
+</template>
+
+<!-- Plantilla para una fila de persona -->
+<template id="persona-row-template">
+    <tr>
+        <td data-label="Nombre"></td>
+        <td data-label="Identificación"></td>
+        <td data-label="Correo"></td>
+        <td data-label="Perfil"></td>
+        <td data-label="Estado"></td>
+    </tr>
+</template>

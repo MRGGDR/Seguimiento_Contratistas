@@ -1,0 +1,62 @@
+<div class="card">
+    <div class="card-title">Filtros de Contratos</div>
+    <form id="contratos-filters-form" style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;">
+        <div class="form-group" style="flex-grow: 1;">
+            <label for="search-query">Buscar por Nro. Contrato u Objeto</label>
+            <input type="text" id="search-query" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="filter-estado">Estado</label>
+            <select id="filter-estado" class="form-control">
+                <option value="">Todos</option>
+                <!-- Los estados se pueden definir aquí o cargar dinámicamente -->
+                <option value="Activo">Activo</option>
+                <option value="Finalizado">Finalizado</option>
+                <option value="Suspendido">Suspendido</option>
+            </select>
+        </div>
+        <button type="submit" class="button button-primary">Buscar</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2 class="card-title">Listado de Contratos</h2>
+    <div id="contratos-list-container" class="table-container">
+        <!-- El esqueleto de carga o la tabla se insertará aquí -->
+    </div>
+</div>
+
+<!-- Plantilla para la tabla de contratos -->
+<template id="contratos-table-template">
+    <table>
+        <thead>
+            <tr>
+                <th>Número Contrato</th>
+                <th>Objeto</th>
+                <th>Contratista</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Valor Total</th>
+                <th>Estado</th>
+                <th>Drive</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Las filas se insertarán aquí -->
+        </tbody>
+    </table>
+</template>
+
+<!-- Plantilla para una fila de contrato -->
+<template id="contrato-row-template">
+    <tr>
+        <td data-label="Número Contrato"></td>
+        <td data-label="Objeto" style="white-space: pre-wrap;"></td>
+        <td data-label="Contratista"></td>
+        <td data-label="Inicio"></td>
+        <td data-label="Fin"></td>
+        <td data-label="Valor Total"></td>
+        <td data-label="Estado"></td>
+        <td data-label="Drive"></td>
+    </tr>
+</template>

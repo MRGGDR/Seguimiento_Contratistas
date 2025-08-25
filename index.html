@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Contratistas y Pagos</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="api.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <header class="topbar" style="display: none;">
+            <div class="topbar-title">
+                <h1 id="view-title"></h1>
+            </div>
+            <div class="topbar-user">
+                <span id="user-info"></span>
+                <button id="logout-button" class="button-secondary">Cerrar sesión</button>
+            </div>
+        </header>
+
+        <nav class="navigation" style="display: none;">
+            <ul id="nav-menu">
+                <!-- Los elementos del menú se generarán dinámicamente -->
+            </ul>
+        </nav>
+
+        <main id="main-content">
+            <!-- El contenido de la vista se cargará aquí -->
+        </main>
+
+        <div id="toast-container"></div>
+    </div>
+</body>
+</html>

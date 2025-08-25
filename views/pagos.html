@@ -1,0 +1,111 @@
+<div class="card">
+    <div class="card-title" style="display: flex; justify-content: space-between; align-items: center;">
+        <span>Filtros de Búsqueda</span>
+        <button id="new-pago-button" class="button button-primary" style="display: none;">
+            + Nuevo Pago (Borrador)
+        </button>
+    </div>
+    <form id="pagos-filters-form" class="filters-container" style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+        <!-- Los filtros se agregarán dinámicamente si es admin/revisor -->
+    </form>
+</div>
+
+<div class="card">
+    <h2 class="card-title">Listado de Pagos</h2>
+    <div id="pagos-list-container" class="table-container">
+        <!-- El esqueleto de carga o la tabla se insertará aquí -->
+    </div>
+</div>
+
+<!-- Modal para crear nuevo pago -->
+<div id="new-pago-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <button class="modal-close" onclick="document.getElementById('new-pago-modal').style.display='none'">&times;</button>
+        <h2 class="card-title">Crear Nuevo Pago (Borrador)</h2>
+        <form id="new-pago-form">
+            <div class="form-group">
+                <label for="pago-contrato-id">Contrato</label>
+                <select id="pago-contrato-id" class="form-control" required>
+                    <!-- Opciones de contratos del usuario se cargarán aquí -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="pago-fecha-inicio">Fecha de Inicio del Periodo</label>
+                <input type="date" id="pago-fecha-inicio" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="pago-fecha-fin">Fecha de Fin del Periodo</label>
+                <input type="date" id="pago-fecha-fin" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="pago-valor">Valor del Pago (COP)</label>
+                <input type="number" id="pago-valor" class="form-control" placeholder="5000000" required>
+            </div>
+            <div class="form-group">
+                <label for="pago-observaciones">Observaciones (Opcional)</label>
+                <textarea id="pago-observaciones" class="form-control" placeholder="Ej: Pago correspondiente al periodo..."></textarea>
+            </div>
+            <div style="text-align: right;">
+                <button type="button" class="button-secondary" onclick="document.getElementById('new-pago-modal').style.display='none'">Cancelar</button>
+                <button type="submit" class="button button-primary">Guardar Borrador</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Plantilla para la tabla de pagos -->
+<template id="pagos-table-template">
+    <table>
+        <thead>
+            <tr>
+                <th>Nro. Cobro</th>
+                <th>Contrato</th>
+                <th>Periodo</th>
+                <th>Valor</th>
+                <th>Estado</th>
+                <th>PDF</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Las filas se insertarán aquí -->
+        </tbody>
+    </table>
+</template>
+
+<!-- Plantilla para una fila de pago -->
+<template id="pago-row-template">
+    <tr>
+        <td data-label="Nro. Cobro"></td>
+        <td data-label="Contrato"></td>
+        <td data-label="Periodo"></td>
+        <td data-label="Valor"></td>
+        <td data-label="Estado"></td>
+        <td data-label="PDF"></td>
+        <td data-label="Acciones"></td>
+    </tr>
+</template>
+
+<!-- Plantilla para filtros de admin/revisor -->
+<template id="admin-pagos-filters-template">
+     <div class="form-group">
+        <label for="filter-contrato">Contrato</label>
+        <select id="filter-contrato" class="form-control"></select>
+    </div>
+    <div class="form-group">
+        <label for="filter-estado">Estado</label>
+        <select id="filter-estado" class="form-control">
+            <option value="">Todos</option>
+            <option value="Borrador">Borrador</option>
+            <option value="Radicada">Radicada</option>
+            <option value="En revisión">En revisión</option>
+            <option value="Aprobada">Aprobada</option>
+            <option value="Pagada">Pagada</option>
+            <option value="Rechazada">Rechazada</option>
+        </select>
+    </div>
+     <div class="form-group">
+        <label for="filter-mes">Mes Fiscal</label>
+        <input type="month" id="filter-mes" class="form-control">
+    </div>
+</template>

@@ -1,0 +1,66 @@
+<div class="card">
+    <div class="card-title">Filtros</div>
+    <form id="obligaciones-filters-form" style="display: flex; gap: 1rem; align-items: flex-end;">
+        <div class="form-group" style="flex-grow: 1;">
+            <label for="filter-contrato-id">Selecciona un Contrato</label>
+            <select id="filter-contrato-id" class="form-control">
+                <!-- Opciones de contratos se cargarán aquí -->
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="filter-periodo">Periodo (YYYY-MM)</label>
+            <input type="month" id="filter-periodo" class="form-control">
+        </div>
+        <button type="submit" class="button button-primary">Buscar</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2 class="card-title">Obligaciones del Periodo</h2>
+    <div id="obligaciones-list">
+        <!-- Las obligaciones se renderizarán aquí -->
+        <div class="empty-state">
+            <div class="empty-state-icon">📄</div>
+            <p>Selecciona un contrato y un periodo para ver las obligaciones.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Plantilla para un item de obligación -->
+<template id="obligacion-item-template">
+    <div class="obligacion-item" style="border: 1px solid var(--color-border); border-radius: var(--border-radius); padding: 1.5rem; margin-bottom: 1rem;">
+        <form class="obligacion-form">
+            <input type="hidden" name="obligacion_id">
+
+            <p><strong>Descripción:</strong> <span data-field="Descripcion"></span></p>
+
+            <div class="form-group">
+                <label>Actividades Realizadas</label>
+                <textarea name="Actividades_realizadas" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Producto Entregable</label>
+                <input type="text" name="Producto" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>URL Evidencia (Drive, GitHub, etc.)</label>
+                <input type="url" name="Evidencia_URL" class="form-control" placeholder="https://">
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                 <div class="form-group" style="width: 200px;">
+                    <label>Estado</label>
+                    <select name="Estado" class="form-control">
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="En curso">En curso</option>
+                        <option value="Cumplida">Cumplida</option>
+                    </select>
+                </div>
+                <button type="submit" class="button button-primary">Guardar Cambios</button>
+            </div>
+            <small>Última actualización: <span data-field="Ultima_actualizacion"></span> por <span data-field="Actualizado_por"></span></small>
+        </form>
+    </div>
+</template>

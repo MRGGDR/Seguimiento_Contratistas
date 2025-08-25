@@ -1,0 +1,55 @@
+<div class="dashboard-container">
+    <h2 id="welcome-message" class="card-title"></h2>
+
+    <!-- Contenido del Dashboard (se mostrará según el rol) -->
+    <div id="dashboard-content">
+        <!-- Esto será llenado dinámicamente por app.js -->
+        <div class="card loading-skeleton">
+             <div class="skeleton-card"></div>
+        </div>
+        <div class="card loading-skeleton">
+             <div class="skeleton-card"></div>
+        </div>
+    </div>
+
+    <!-- Plantillas para cada rol (serán clonadas y usadas en app.js) -->
+    <template id="dashboard-contratista">
+        <div class="card">
+            <h3>Resumen de Pagos</h3>
+            <p>Aquí se mostrará un resumen de tus pagos por estado (ej. 2 en Borrador, 1 Aprobado).</p>
+            <a href="#/pagos" class="button button-primary">Ver mis pagos</a>
+        </div>
+        <div class="card">
+            <h3>Próximas Obligaciones</h3>
+            <p>Aquí se mostrará la información de tu próxima obligación contractual.</p>
+             <a href="#/obligaciones" class="button button-primary">Ver mis obligaciones</a>
+        </div>
+    </template>
+
+    <template id="dashboard-revisor">
+        <div class="card">
+            <h3>Pagos en Revisión</h3>
+            <p>Hay <span id="revisor-pagos-count">X</span> pagos esperando tu revisión.</p>
+            <a href="#/pagos" class="button button-primary">Revisar pagos</a>
+        </div>
+    </template>
+
+    <template id="dashboard-admin">
+        <div class="card">
+            <h3>KPIs Generales</h3>
+            <ul>
+                <li>Personas activas: <span id="admin-personas-count">--</span></li>
+                <li>Contratos vigentes: <span id="admin-contratos-count">--</span></li>
+                <li>Pagos este mes: <span id="admin-pagos-mes-count">--</span></li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Accesos Rápidos</h3>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="#/personas" class="button button-secondary">Gestionar Personas</a>
+                <a href="#/contratos" class="button button-secondary">Gestionar Contratos</a>
+                <a href="#/pagos" class="button button-secondary">Ver todos los Pagos</a>
+            </div>
+        </div>
+    </template>
+</div>
