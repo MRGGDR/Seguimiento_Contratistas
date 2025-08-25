@@ -43,6 +43,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const sessionData = localStorage.getItem('app_session');
             if (sessionData) {
                 this.state.session = JSON.parse(sessionData);
+            } else {
+                // --- CAMBIO: Simular sesión de admin para saltar el login ---
+                this.state.session = {
+                    email: 'admin.demo@example.com',
+                    rol: 'admin',
+                    persona_id: 'PER-ADMIN-001' // ID de ejemplo
+                };
+                this.showToast('Modo desarrollador: Sesión de Admin simulada.', 'success');
             }
         },
 
@@ -55,7 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
             this.state.session = null;
             this.state.cache = {};
             localStorage.removeItem('app_session');
-            this.navigateTo('#/login');
+            // Recargamos la página para que la sesión simulada se vuelva a crear
+            window.location.reload();
         },
 
         setupEventListeners() {
@@ -63,16 +72,19 @@ document.addEventListener('DOMContentLoaded', () => {
         },
 
         async router() {
-            const path = window.location.hash || '#/login';
+            const path = window.location.hash || '#/dashboard'; // CAMBIO: Iniciar en dashboard
             const route = this.routes[path];
 
             if (!route) {
                 return this.navigateTo(this.state.session ? '#/dashboard' : '#/login');
             }
-            if (route.requiresAuth && !this.state.session) {
-                this.showToast('Debes iniciar sesión para acceder.', 'error');
-                return this.navigateTo('#/login');
-            }
+
+            // --- CAMBIO: Desactivar guardia de autenticación para modo demo ---
+            // if (route.requiresAuth && !this.state.session) {
+            //     this.showToast('Debes iniciar sesión para acceder.', 'error');
+            //     return this.navigateTo('#/login');
+            // }
+
             if (path === '#/login' && this.state.session) {
                 return this.navigateTo('#/dashboard');
             }
@@ -163,6 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // =================================================================================
         viewLogics: {
             async login() {
+                // Esta vista ya no debería aparecer en modo demo, pero se mantiene la lógica
                 const form = document.getElementById('login-form');
                 form.addEventListener('submit', async (e) => {
                     e.preventDefault();
